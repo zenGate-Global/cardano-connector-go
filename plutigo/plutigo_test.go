@@ -158,6 +158,7 @@ func setupBlockfrostLocalEval(t *testing.T) *PlutigoProvider {
 
 	resolver, err := blockfrost.New(blockfrost.Config{
 		ProjectID:   projectID,
+		BaseURL:     os.Getenv("BLOCKFROST_URL"),
 		NetworkName: "preprod",
 		NetworkId:   int(constants.PREPROD),
 	})

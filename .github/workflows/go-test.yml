@@ -21,6 +21,7 @@ jobs:
     runs-on: ${{ matrix.platform }}
     env:
       BLOCKFROST_KEY: ${{ secrets.BLOCKFROST_KEY }}
+      BLOCKFROST_URL: ${{ secrets.BLOCKFROST_URL }}
       DMTR_API_KEY: ${{ secrets.DMTR_API_KEY }}
       OGMIOS_ENDPOINT: ${{ secrets.OGMIOS_ENDPOINT }}
       KUPO_ENDPOINT: ${{ secrets.KUPO_ENDPOINT }}
