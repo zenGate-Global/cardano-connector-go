@@ -223,7 +223,7 @@ func (b *BlockfrostProvider) doRequest(
 	if target != nil {
 		if err := json.Unmarshal(respBodyBytes, target); err != nil {
 			if s, ok := target.(*string); ok &&
-				(method == "POST" && (strings.HasSuffix(path, "/tx/submit"))) {
+				(method == "POST" && strings.HasSuffix(path, "/tx/submit")) {
 				*s = strings.Trim(string(respBodyBytes), "\"")
 				return nil
 			}

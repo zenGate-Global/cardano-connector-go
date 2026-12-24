@@ -22,8 +22,11 @@ func setupBlockfrost(t *testing.T) *BlockfrostProvider {
 		t.Log("BLOCKFROST_KEY environment variable not set")
 	}
 
+	// BLOCKFROST_URL points the live tests at any Blockfrost-compatible API
+	// (e.g. a Demeter preprod port). Empty keeps the default preprod URL.
 	config := Config{
 		ProjectID:   projectID,
+		BaseURL:     os.Getenv("BLOCKFROST_URL"),
 		NetworkName: "preprod",
 		NetworkId:   int(constants.PREPROD),
 	}
@@ -308,6 +311,14 @@ func TestSubmitTxBadRequest(t *testing.T) {
 }
 
 func TestEvaluateTxSample1(t *testing.T) {
+	if os.Getenv("BLOCKFROST_URL") != "" {
+		// Demeter's /utils/txs/evaluate/utxos only accepts the Ogmios v5
+		// additionalUtxoSet value shape ({"coins": N}); this provider sends the
+		// v6 shape ({"ada": {"lovelace": N}}) that Blockfrost accepts. No live
+		// service uses this path (staking evaluates locally, emissions calls
+		// the bare /utils/txs/evaluate). Tracked in SAAS-1494.
+		t.Skip("additionalUtxoSet v6 shape not accepted by the configured BLOCKFROST_URL backend")
+	}
 	bf := setupBlockfrost(t)
 	ctx := context.Background()
 
